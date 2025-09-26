@@ -1,0 +1,30 @@
+NVM INSTALLATION IN UBUNTU 
+-----------------------------------------------
+
+To install Node Version Manager (NVM) on an Ubuntu server, follow these steps: Update your system's package list.
+Code
+
+#    sudo apt update
+
+Install necessary prerequisites: NVM requires curl to download the installation script and build-essential for compiling Node.js versions.
+Code
+
+#    sudo apt install curl build-essential -y
+
+Download and install NVM: Use the official NVM installation script from GitHub. Replace v0.40.1 with the latest version number found on the NVM GitHub repository if a newer version is available.
+Code
+
+#    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+
+Load NVM into your current shell session: The installation script adds lines to your shell's profile file (e.g., ~/.bashrc or ~/.zshrc). To make NVM available in your current session without closing and reopening the terminal, source the profile file or manually load NVM:
+Code
+
+#    export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+Alternatively, simply close and reopen your terminal session. Verify NVM installation.
+Code
+
+#    nvm --version
+
+This command should display the installed NVM version. If it shows "command not found," ensure you have reloaded your shell or opened a new terminal.
+NVM is now installed on your Ubuntu server, allowing you to manage multiple Node.js versions.

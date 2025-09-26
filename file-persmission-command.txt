@@ -1,0 +1,13 @@
+DIRECTORY PERMISSION
+--------------------------------------------------
+
+Option 1: Change ownership of the project directory
+Since /var/www/html usually belongs to root, your ubuntu user cannot write there. Give ownership to your user:
+
+# sudo chown -R $USER:$USER /var/www/html/scrolla-nodejs
+
+
+Option 2: Use correct permissions
+If you don’t want to change ownership, you can allow write access to everyone (less secure):
+
+# sudo chmod -R 777 /var/www/html/scrolla-nodejs
